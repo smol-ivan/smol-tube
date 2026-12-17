@@ -8,9 +8,9 @@
     "dev:front": "pnpm --filter @smol-tube/frontend dev",
     "dev:back": "pnpm --filter @smol-tube/backend dev:socket",
     "dev": "pnpm --filter @smol-tube/frontend --filter @smol-tube/backend --parallel dev",
-    "format:check": "pnpm --recursive --if-present format:check",
-    "format:write": "pnpm --recursive --if-present format:write",
-    "lint": "pnpm --recursive --if-present lint",
+    "format:check": "prettier --check . && pnpm --recursive --if-present format:check",
+    "format:write": "prettier --write . && pnpm --recursive --if-present format:write",
+    "lint": "prettier --check . && pnpm --recursive --if-present lint",
     "test": "pnpm --recursive --if-present test",
     "typecheck": "pnpm --recursive --if-present typecheck",
     "build": "pnpm --recursive --if-present build",
@@ -21,6 +21,7 @@
   "packageManager": "pnpm@11.21.0+sha512.521705bce689924eac72f5a3587122f362689ef6571e55ba80076fd637c11132ecffada26fad4ea79c485bfddbfd3d5a2a5b05805a77e893de71ec8a6cca3bb1",
   "type": "module",
   "devDependencies": {
+    "prettier": "^3.9.6",
     "rimraf": "^6.1.3"
   }
 }
