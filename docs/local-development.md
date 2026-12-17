@@ -46,7 +46,7 @@ ln -s ../../.env packages/frontend/.env   # Vite only reads .env from the fronte
 | `pnpm format:write` | Format everything                                           |
 | `pnpm test`         | Domain unit tests (Vitest)                                  |
 | `pnpm build`        | Astro static build + one esbuild bundle per Lambda          |
-| `pnpm ci`           | `lint`, `test` and `build`, the same as the PR workflow     |
+| `pnpm verify`       | `lint`, `test` and `build`, the same as the PR workflow     |
 
 For a fast loop on the business rules, run Vitest in watch mode: `pnpm --filter @smol-tube/domain exec vitest`.
 

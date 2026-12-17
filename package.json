@@ -15,7 +15,7 @@
         "test": "pnpm --recursive --if-present test",
         "typecheck": "pnpm --recursive --if-present typecheck",
         "build": "pnpm --recursive --if-present build",
-        "ci": "pnpm lint && pnpm test && pnpm build"
+        "verify": "pnpm lint && pnpm test && pnpm build"
     },
     "author": "gordillosolis@icloud.com",
     "license": "ISC",
