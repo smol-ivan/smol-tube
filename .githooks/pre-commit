@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+# Runs before every commit; a non-zero exit aborts it.
+# Activated by the "prepare" script in package.json (core.hooksPath).
+set -e
+
+echo "pre-commit: pnpm lint"
+pnpm lint
