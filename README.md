@@ -176,9 +176,11 @@ Live and working end to end for its core flow: join, chat, synced playback and t
 
 **Planned next**
 
-1. **Keep developing locally, then promote to production.** Finish the features that exist only in the domain or the local server (skip votes, moderation, roles) and bring them to the Lambda adapter.
-2. **Develop locally against the real handlers.** Replace the Socket.IO server with a small native-WebSocket server that wraps each message in an API Gateway-shaped event and calls the same Lambda handlers, with in-memory (or DynamoDB Local) repositories. That leaves a single backend adapter, so features built locally run unchanged on AWS.
-3. **Everything as code.** Move S3, CloudFront, DNS, the SSM parameter and CI credentials into IaC, and stop doing manual console steps.
+The project is being turned into a demo with all of its infrastructure as code. The agreed scope, decisions and phases are in [the plan](docs/plan-demo-and-iac.md). In short:
+
+1. **Drop local development.** Remove the Socket.IO server, and develop against a separate `dev` stack in AWS instead of a local runner.
+2. **Everything as code, with OpenTofu.** Replace SAM and move S3, CloudFront, ACM, the SSM parameter and CI credentials (GitHub OIDC) into code, then recreate production from it and switch the DNS.
+3. **Document the result.** New ADRs, and the infrastructure and CI/CD docs rewritten.
 
 **Known limitations**
 
