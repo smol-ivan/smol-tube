@@ -19,13 +19,11 @@ flowchart LR
 
 Runs on `pull_request` to `main`, with `permissions: contents: read`.
 
-1. pnpm `10.28.1` (matches `packageManager`), Node.js `22.12.0` (the frontend's minimum).
+1. pnpm `11`, Node.js `22`.
 2. `pnpm install --frozen-lockfile`.
-3. `pnpm format:write`, then `pnpm lint`, which is Prettier `--check` plus `tsc --noEmit` / `astro check` for the root and every package.
-4. `pnpm test`: Vitest for the domain, `astro check` for the frontend.
+3. `pnpm lint`: one Prettier `--check .` from the root (every package included) plus `tsc --noEmit` / `astro check` in each package.
+4. `pnpm test`: Vitest for the domain.
 5. `pnpm build`: the Astro static build and the eleven Lambda bundles.
-
-Because step 3 writes the formatting before checking it, the lint step never fails on formatting. Replacing `format:write` with nothing (lint already runs `--check`) would enforce it.
 
 ### `deploy-backend.yml`: SAM deploy
 
@@ -71,7 +69,6 @@ The YouTube API key is not a GitHub secret. It stays in SSM and CloudFormation r
 | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | Backend filter names `template.yaml`; the file is `template.yml`                                                       | Template-only changes don't deploy                                                | Fix the filename                                                                                        |
 | Backend filter lacks `packages/domain/**` and `pnpm-lock.yaml`                                                         | A rule change in the domain, which is bundled into every Lambda, doesn't redeploy | Add both paths                                                                                          |
-| CI runs `format:write` before `lint`                                                                                   | Formatting is never enforced                                                      | Drop the `format:write` step                                                                            |
 | Long-lived IAM user keys                                                                                               | Keys that never expire, stored in GitHub                                          | GitHub OIDC provider + an IAM role assumed with `role-to-assume`                                        |
 | Bucket name, distribution ID and WebSocket URL hardcoded                                                               | Recreating any of them means editing the workflow by hand                         | Read them from stack outputs or repository variables, once the frontend hosting is in IaC               |
 | Toolchain drift: deploys use pnpm 9 and Node 22, CI uses pnpm 10.28.1, the Nix shell uses Node 24, Lambda runs Node 20 | "Works in CI" doesn't guarantee the same result in the deploy job or at runtime   | Pin one version everywhere (`packageManager`, `.nvmrc` or the flake) and match the Lambda runtime to it |

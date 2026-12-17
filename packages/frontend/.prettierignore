@@ -1,6 +1,0 @@
-# Ignore compiled production code
-dist/
-build/
-
-# Ignore specific files
-config.local.js

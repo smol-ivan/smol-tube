@@ -42,9 +42,9 @@ ln -s ../../.env packages/frontend/.env   # Vite only reads .env from the fronte
 | ------------------- | ----------------------------------------------------------- |
 | `pnpm dev:front`    | Astro dev server with hot reload                            |
 | `pnpm dev:back`     | Socket.IO server on `:3000`, in-memory state, `GET /health` |
-| `pnpm lint`         | Prettier `--check` (root and packages) + typecheck          |
+| `pnpm lint`         | Prettier `--check` (whole repo) + typecheck per package     |
 | `pnpm format:write` | Format everything                                           |
-| `pnpm test`         | Domain unit tests (Vitest) + `astro check`                  |
+| `pnpm test`         | Domain unit tests (Vitest)                                  |
 | `pnpm build`        | Astro static build + one esbuild bundle per Lambda          |
 | `pnpm ci`           | `lint`, `test` and `build`, the same as the PR workflow     |
 

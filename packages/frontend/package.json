@@ -12,11 +12,7 @@
         "preview": "astro preview",
         "astro": "astro",
         "check": "astro check",
-        "typecheck": "astro check",
-        "format:write": "prettier --write .",
-        "format:check": "prettier --check .",
-        "lint": "pnpm format:check && pnpm typecheck",
-        "test": "pnpm typecheck"
+        "typecheck": "astro check"
     },
     "dependencies": {
         "@tailwindcss/vite": "^4.3.3",
@@ -27,11 +23,8 @@
     },
     "devDependencies": {
         "@astrojs/check": "^0.9.10",
-        "@fsouza/prettierd": "^0.28.0",
         "@iconify-json/lucide": "^1.2.123",
         "@iconify-json/solar": "^1.2.6",
-        "prettier": "^3.9.6",
-        "prettier-plugin-astro": "^0.14.1",
         "typescript": "^6.0.3"
     }
 }

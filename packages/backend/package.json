@@ -7,10 +7,7 @@
         "dev": "tsx socketio/server.ts",
         "dev:socket": "tsx socketio/server.ts",
         "start:socket": "tsx socketio/server.ts",
-        "typecheck": "tsc --noEmit",
-        "format:write": "prettier --write .",
-        "format:check": "prettier --check .",
-        "lint": "pnpm format:check && pnpm typecheck"
+        "typecheck": "tsc --noEmit"
     },
     "dependencies": {
         "@aws-sdk/client-apigatewaymanagementapi": "^3.1107.0",
@@ -27,7 +24,6 @@
         "@types/express": "^5.0.3",
         "@types/node": "^26.1.2",
         "esbuild": "^0.28.2",
-        "prettier": "^3.9.6",
         "typescript": "^7.0.0"
     }
 }

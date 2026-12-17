@@ -7,15 +7,11 @@
     "scripts": {
         "clean": "rimraf node_modules dist *.tsbuildinfo",
         "typecheck": "tsc --noEmit",
-        "test": "vitest run",
-        "format:write": "prettier --write .",
-        "format:check": "prettier --check .",
-        "lint": "pnpm format:check && pnpm typecheck"
+        "test": "vitest run"
     },
     "devDependencies": {
         "@types/node": "^26.1.2",
         "typescript": "^7.0.0",
-        "vitest": "^4.1.10",
-        "prettier": "^3.9.6"
+        "vitest": "^4.1.10"
     }
 }

@@ -1,6 +1,6 @@
-# Each package has its own Prettier setup
-packages/
-
 pnpm-lock.yaml
+dist/
+build/
+.astro/
 .direnv/
 .aws-sam/

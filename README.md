@@ -136,8 +136,8 @@ cp .env.example .env   # then fill in the values
 ### Checks and build
 
 ```sh
-pnpm lint        # prettier --check + typecheck, per package
-pnpm test        # domain unit tests (Vitest) + astro check
+pnpm lint        # prettier --check (whole repo) + typecheck per package
+pnpm test        # domain unit tests (Vitest)
 pnpm build       # Astro static build + one esbuild bundle per Lambda
 ```
 
@@ -192,7 +192,6 @@ Live and working end to end for its core flow: join, chat, synced playback and t
 - **No reconnection:** API Gateway closes WebSocket connections after at most 2 h, and the client doesn't reconnect on its own.
 - **CI/CD:**
     - The backend deploy's path filter doesn't include `packages/domain/**`, and it names `template.yaml` instead of `template.yml`.
-    - The PR workflow runs `format:write` before linting, so formatting is never enforced.
     - Deploys use long-lived IAM keys instead of OIDC.
     - The pnpm and Node versions aren't aligned between the workflows and the repo.
 - **Runtime:** Lambda runs on `nodejs20.x`, which is past end of life, so it needs an upgrade.
